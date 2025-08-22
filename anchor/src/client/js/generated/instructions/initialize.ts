@@ -110,7 +110,11 @@ export function getInitializeInstruction<
   TAccountSystemProgram extends string,
   TProgramAddress extends Address = typeof VOTINGSOL_PROGRAM_ADDRESS,
 >(
-  input: InitializeInput<TAccountPayer, TAccountVotingsol, TAccountSystemProgram>,
+  input: InitializeInput<
+    TAccountPayer,
+    TAccountVotingsol,
+    TAccountSystemProgram
+  >,
   config?: { programAddress?: TProgramAddress }
 ): InitializeInstruction<
   TProgramAddress,
@@ -184,7 +188,7 @@ export function parseInitializeInstruction<
   }
   let accountIndex = 0;
   const getNextAccount = () => {
-    const accountMeta = instruction.accounts![accountIndex]!;
+    const accountMeta = (instruction.accounts as TAccountMetas)[accountIndex]!;
     accountIndex += 1;
     return accountMeta;
   };
